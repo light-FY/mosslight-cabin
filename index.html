@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#061416" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="苔灯小屋——藏在雾与苔藓尽头的童话林中小屋。拖动环视，推门而入，在暮色、月夜与晨雾之间漫游。"
+    />
+    <meta property="og:title" content="苔灯小屋 · Moss & Ember" />
+    <meta property="og:description" content="林深处，有一盏灯。走进一间会发光的童话小屋，在暮色、月夜与晨雾之间慢慢走。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./preview.jpg" />
+    <title>苔灯小屋 · Moss &amp; Ember</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script type="module" crossorigin src="./assets/index-B6DkfE9f.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CywkHcK6.css">
+  </head>
+  <body>
+    <div id="app" data-mood="dusk" data-focus="false">
+      <canvas
+        id="scene"
+        role="img"
+        aria-label="暮色森林里的一间童话小屋：苔绿色的尖塔屋顶、亮着暖灯的圆窗、门前石阶与发光蘑菇，还有一方倒映着月亮的池塘。"
+      ></canvas>
+
+      <div class="wash wash--top" aria-hidden="true"></div>
+      <div class="wash wash--bottom" aria-hidden="true"></div>
+      <div class="wash wash--left" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <button class="brand" id="home-brand" type="button" aria-label="回到林间全景">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23.4 20.2A8.7 8.7 0 0 1 12 8.8a8.7 8.7 0 1 0 11.4 11.4Z" />
+              <path d="M21.4 8.1l.7 2.1 2.1.7-2.1.7-.7 2.1-.7-2.1-2.1-.7 2.1-.7.7-2.1Z" fill="currentColor" stroke="none" />
+              <circle cx="8.7" cy="22.3" r="1.1" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__zh">苔灯小屋</span>
+            <span class="brand__en">MOSS &amp; EMBER</span>
+          </span>
+        </button>
+
+        <nav class="nav" aria-label="主导航">
+          <button class="nav__link is-active" id="nav-home" type="button">林中小屋</button>
+          <button class="nav__link" id="nav-journal" type="button">夜行手记</button>
+        </nav>
+
+        <div class="top-actions">
+          <span class="mood-readout" aria-live="polite">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="readout-time">17:42</span>
+            <span class="mood-readout__sep" aria-hidden="true">/</span>
+            <span id="readout-label">暮色 · 雾起</span>
+          </span>
+          <button class="sound-btn" id="sound-toggle" type="button" aria-pressed="false" aria-label="开启林间环境声">
+            <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="sound-btn__text" id="sound-label">林间有声</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="hero" id="hero">
+        <div class="hero__copy" id="hero-copy">
+          <p class="eyebrow reveal">
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            <span>A FAIRY TALE IN THE WOODS</span>
+            <span class="eyebrow__no">NO. 07</span>
+          </p>
+          <h1 class="hero__title" aria-label="林深处，有一盏灯。">
+            <span class="title-line"><span>林深处，</span></span>
+            <span class="title-line"><span>有一盏灯。</span></span>
+          </h1>
+          <p class="hero__lede reveal">
+            在雾与苔藓的尽头，一间小屋替晚归的人留着一盏灯。推开柴门，走进童话尚未醒来的地方。
+          </p>
+          <div class="hero__actions reveal">
+            <button class="btn-primary" id="enter-btn" type="button">
+              <span class="btn-primary__icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10h13M11 5l5 5-5 5" />
+                </svg>
+              </span>
+              <span>推门而入</span>
+            </button>
+            <button class="btn-text" id="open-journal-btn" type="button">
+              <span>翻开夜行手记</span>
+              <span class="btn-text__line" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="hero__foot reveal">
+            <span>北纬 47° · 雾隐森林</span><span class="dot" aria-hidden="true"></span><span>海拔 840 m</span>
+          </p>
+        </div>
+        <div class="hero__seal" aria-hidden="true">
+          <svg viewBox="0 0 110 110">
+            <defs>
+              <path id="seal-circle" d="M55,55 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0" />
+            </defs>
+            <circle cx="55" cy="55" r="54" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width=".7" />
+            <circle cx="55" cy="55" r="31" fill="none" stroke="currentColor" stroke-opacity=".26" stroke-width=".7" stroke-dasharray="1 5" />
+            <text class="seal-text" fill="currentColor" font-size="7.6" letter-spacing="2.7">
+              <textPath href="#seal-circle" startOffset="0%">· MOSS &amp; EMBER · A QUIET PLACE TO WONDER · </textPath>
+            </text>
+            <path d="M62 43a15 15 0 1 0 10 25 16 16 0 0 1-10-25Z" fill="currentColor" fill-opacity=".86" />
+            <path d="M56 38l1.6 4.4 4.4 1.6-4.4 1.6L56 50l-1.6-4.4L50 44l4.4-1.6L56 38Z" fill="currentColor" />
+            <circle cx="70.5" cy="67.5" r="1.5" fill="currentColor" />
+          </svg>
+        </div>
+      </main>
+
+      <div class="mood-switcher" role="group" aria-label="选择场景时刻">
+        <button class="mood-option is-active" type="button" data-mood-choice="dusk" aria-pressed="true">
+          <svg class="mood-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 12h12M5.5 15h7" />
+            <path d="M9 2.5v2M3.6 5.2l1.4 1.4M14.4 5.2L13 6.6" />
+            <path d="M5.6 11.2a3.4 3.4 0 0 1 6.8 0Z" fill="currentColor" fill-opacity=".22" />
+          </svg>
+          <span class="mood-label">暮色</span><span class="mood-sub">DUSK</span>
+        </button>
+        <button class="mood-option" type="button" data-mood-choice="night" aria-pressed="false">
+          <svg class="mood-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12.9 11.8A6.3 6.3 0 0 1 6.2 5.1a6.3 6.3 0 1 0 6.7 6.7Z" />
+            <path d="M13.3 3.4l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5.5-1.5Z" fill="currentColor" stroke="none" />
+          </svg>
+          <span class="mood-label">月夜</span><span class="mood-sub">MOON</span>
+        </button>
+        <button class="mood-option" type="button" data-mood-choice="dawn" aria-pressed="false">
+          <svg class="mood-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 13.2h12M3 10.4c1.8 0 2.2-3.6 5.2-3.6 1.2 0 2.1.5 2.8 1.3M11 7.8c.9-.5 2.1-.6 4 .4" />
+            <path d="M9 2.2v1.7M4.2 3.8l1.2 1.2M13.8 3.8l-1.2 1.2" />
+          </svg>
+          <span class="mood-label">晨雾</span><span class="mood-sub">DAWN</span>
+        </button>
+      </div>
+
+      <aside class="preview-card" id="preview-card" aria-label="林间手记预览">
+        <button class="preview-card__main" id="preview-open" type="button">
+          <span class="card-kicker">FIELD NOTE <span id="preview-index">01</span> <span class="card-kicker__dim">/ 04</span></span>
+          <span class="preview-card__title" id="preview-title">柴门上的月光</span>
+          <span class="preview-card__text" id="preview-text">暮色四合时，门环先听见了脚步。</span>
+        </button>
+        <div class="preview-card__foot">
+          <span class="preview-card__hint"><i aria-hidden="true"></i>轻触，走近这处灯火</span>
+          <div class="preview-card__nav">
+            <button type="button" id="preview-prev" aria-label="上一条手记">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5 5 8l4.5 4.5" /></svg>
+            </button>
+            <button type="button" id="preview-next" aria-label="下一条手记">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 11 8l-4.5 4.5" /></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="hotspots" id="hotspots" aria-label="场景中的故事地点"></div>
+
+      <article class="story-panel" id="story-panel" aria-live="polite" aria-hidden="true" tabindex="-1">
+        <button class="round-btn story-panel__close" id="story-close" type="button" aria-label="合上手记，回到林间">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><path d="m3.5 3.5 9 9m0-9-9 9" /></svg>
+        </button>
+        <p class="story-panel__kicker">
+          <span id="story-no">01</span><span class="story-panel__kicker-line" aria-hidden="true"></span><span id="story-en">THE DOOR</span>
+        </p>
+        <h2 class="story-panel__title" id="story-title">柴门上的月光</h2>
+        <p class="story-panel__text" id="story-text"></p>
+        <blockquote class="story-panel__quote" id="story-quote"></blockquote>
+        <div class="story-panel__foot">
+          <div class="story-panel__dots" id="story-dots" aria-label="切换手记"></div>
+          <div class="story-panel__nav">
+            <button class="round-btn" type="button" id="story-prev" aria-label="上一条手记">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5 5 8l4.5 4.5" /></svg>
+            </button>
+            <button class="round-btn" type="button" id="story-next" aria-label="下一条手记">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 11 8l-4.5 4.5" /></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <button class="home-return" id="home-return" type="button" aria-label="回到林间全景">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2.8 8.2 9 3.1l6.2 5.1M4.5 7v7.4h3.2v-4h2.6v4h3.2V7" />
+        </svg>
+        <span>回到林间</span>
+      </button>
+
+      <p class="scroll-cue" aria-hidden="true">
+        <span>STAY A WHILE · 夜色很长，慢慢走</span>
+      </p>
+
+      <footer class="bottombar">
+        <div class="scene-meta">
+          <span class="scene-meta__index" id="scene-index">SCENE 01</span>
+          <span class="scene-meta__line" aria-hidden="true"></span>
+          <span class="scene-meta__name" id="scene-name">暮色森林</span>
+        </div>
+        <div class="drag-hint" id="drag-hint">
+          <span class="mouse-icon" aria-hidden="true"><i></i></span>
+          <span>拖动环视 · 滚轮靠近</span>
+        </div>
+        <div class="bottombar__right">
+          <span class="coord">47°21′N · 08°33′E</span>
+          <button class="compass-btn" id="compass-btn" type="button" aria-label="让镜头缓缓环视" aria-pressed="false" title="让镜头缓缓环视">
+            <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8.3" />
+              <path d="m14.3 7.7-1.9 4.7-4.7 1.9 1.9-4.7 4.7-1.9Z" fill="currentColor" fill-opacity=".15" />
+              <circle cx="11" cy="11" r=".9" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
+        </div>
+      </footer>
+
+      <div class="journal-scrim" id="journal-scrim" aria-hidden="true"></div>
+      <aside
+        class="journal-drawer"
+        id="journal-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="journal-title"
+        aria-hidden="true"
+      >
+        <div class="journal-drawer__head">
+          <div>
+            <p class="eyebrow eyebrow--drawer"><span class="eyebrow__line" aria-hidden="true"></span>FIELD NOTES · 夜行手记</p>
+            <h2 class="journal-drawer__title" id="journal-title">四盏灯，四个<br />不足为外人道的<br />小故事。</h2>
+          </div>
+          <button class="round-btn journal-drawer__close" id="journal-close" type="button" aria-label="合上手记">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><path d="m3.5 3.5 9 9m0-9-9 9" /></svg>
+          </button>
+        </div>
+        <p class="journal-drawer__intro">
+          如果你也曾在黄昏迷路，就会明白：有些光不是用来照路的，是用来让人放慢脚步的。挑一盏喜欢的灯，走近看看。
+        </p>
+        <ol class="journal-list" id="journal-list"></ol>
+        <div class="journal-drawer__note">
+          <p class="journal-drawer__note-title">此刻，林间</p>
+          <p>
+            画面上方的时刻可以随时切换——暮色、月夜、晨雾。戴上耳机，轻触右上角的「林间有声」，还能听见风从树梢经过。
+          </p>
+        </div>
+        <p class="journal-drawer__foot">MOSS &amp; EMBER · A QUIET PLACE TO WONDER · EST. 1847</p>
+      </aside>
+
+      <div class="loader" id="loader" role="status" aria-live="polite">
+        <div class="loader__inner">
+          <div class="loader__logo" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M25.7 22.2a9.7 9.7 0 0 1-12.8-12.8 9.7 9.7 0 1 0 12.8 12.8Z" />
+              <path d="M23.4 8.3l.8 2.3 2.3.8-2.3.8-.8 2.3-.8-2.3-2.3-.8 2.3-.8.8-2.3Z" fill="currentColor" stroke="none" />
+              <circle cx="8.5" cy="24.5" r="1.2" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <p class="loader__eyebrow">MOSS &amp; EMBER</p>
+          <p class="loader__title">苔灯小屋</p>
+          <p class="loader__line">
+            轻轻推开林间的雾<span class="loading-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span>
+          </p>
+          <div class="loader__track" aria-hidden="true"><span id="loader-bar"></span></div>
+          <p class="loader__percent" aria-hidden="true"><span id="loader-percent">00</span><small>%</small></p>
+        </div>
+        <p class="loader__tip">建议佩戴耳机 · 点击「林间有声」聆听风声</p>
+      </div>
+
+      <section class="fatal" id="fatal" hidden>
+        <div class="fatal__inner">
+          <p class="loader__eyebrow">MOSS &amp; EMBER</p>
+          <h2>林间的雾，暂时太浓了。</h2>
+          <p id="fatal-message">这台设备似乎无法打开 WebGL 场景。换一个现代浏览器，或打开硬件加速后再来看看这盏灯。</p>
+          <button class="btn-primary" id="fatal-retry" type="button">
+            <span class="btn-primary__icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15.8 7.2A6.4 6.4 0 1 0 16 12M15.8 3.6v3.6h-3.6" />
+              </svg>
+            </span>
+            <span>再试一次</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <noscript>
+      <div class="noscript">苔灯小屋需要开启 JavaScript 才能点亮。请在浏览器设置中允许 JavaScript 后刷新页面。</div>
+    </noscript>
+  </body>
+</html>
