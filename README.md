@@ -4,6 +4,12 @@
 
 ![苔灯小屋首页预览](./public/preview.jpg)
 
+## 在线体验
+
+- 线上地址：<https://light-fy.github.io/mosslight-cabin/>
+- 源码仓库：<https://github.com/light-FY/mosslight-cabin>
+- 托管方式：GitHub Pages（`gh-pages` 分支保存生产构建，`main` 分支保存源码），每次更新后重新构建并推送到 `gh-pages` 即可发布。
+
 ## 运行
 
 需要 Node.js 20.19+（开发环境为 Node 24）。
